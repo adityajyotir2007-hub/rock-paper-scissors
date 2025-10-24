@@ -1,0 +1,104 @@
+import random
+
+
+def get_computer_choice():
+    """Computer randomly selects rock, paper, or scissors"""
+    return random.choice(['rock', 'paper', 'scissors'])
+
+
+def get_user_choice():
+    """Get user's choice with input validation"""
+    while True:
+        choice = input("\nEnter your choice (rock/paper/scissors) or 'quit' to exit: ").lower()
+        if choice in ['rock', 'paper', 'scissors', 'quit']:
+            return choice
+        print("Invalid choice! Please enter rock, paper, or scissors.")
+
+
+def determine_winner(user, computer):
+    """Determine the winner based on game rules"""
+    if user == computer:
+        return "tie"
+
+    winning_combinations = {
+        'rock': 'scissors',
+        'scissors': 'paper',
+        'paper': 'rock'
+    }
+
+    if winning_combinations[user] == computer:
+        return "user"
+    else:
+        return "computer"
+
+
+def display_result(user, computer, result):
+    """Display the round result"""
+    print(f"\nYou chose: {user}")
+    print(f"Computer chose: {computer}")
+    print("-" * 30)
+
+    if result == "tie":
+        print("It's a TIE! 🤝")
+    elif result == "user":
+        print("You WIN! 🎉")
+    else:
+        print("Computer WINS! 🤖")
+
+
+def main():
+    """Main game loop"""
+    print("=" * 40)
+    print("   ROCK PAPER SCISSORS GAME")
+    print("=" * 40)
+    print("\nGame Rules:")
+    print("  Rock beats Scissors")
+    print("  Scissors beats Paper")
+    print("  Paper beats Rock")
+
+    user_score = 0
+    computer_score = 0
+    ties = 0
+
+    while True:
+        user_choice = get_user_choice()
+
+        if user_choice == 'quit':
+            break
+
+        computer_choice = get_computer_choice()
+        result = determine_winner(user_choice, computer_choice)
+        display_result(user_choice, computer_choice, result)
+
+        # Update scores
+        if result == "user":
+            user_score += 1
+        elif result == "computer":
+            computer_score += 1
+        else:
+            ties += 1
+
+        # Display current score
+        print("\n📊 SCOREBOARD:")
+        print(f"   You: {user_score} | Computer: {computer_score} | Ties: {ties}")
+
+    # Final results
+    print("\n" + "=" * 40)
+    print("   GAME OVER - FINAL SCORE")
+    print("=" * 40)
+    print(f"You: {user_score}")
+    print(f"Computer: {computer_score}")
+    print(f"Ties: {ties}")
+
+    if user_score > computer_score:
+        print("\n🏆 You are the CHAMPION! 🏆")
+    elif computer_score > user_score:
+        print("\n🤖 Computer is the CHAMPION! 🤖")
+    else:
+        print("\n🤝 It's a DRAW! 🤝")
+
+    print("\nThanks for playing!")
+
+
+if __name__ == '__main__':
+    main()
